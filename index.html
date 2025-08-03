@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Engineering Online C Compiler</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAt2kgHq_pzdi3s5HRYLpsa6Mi7k9rtmFw",
+      authDomain: "engineering-online-c-compiler.firebaseapp.com",
+      projectId: "engineering-online-c-compiler",
+      storageBucket: "engineering-online-c-compiler.firebasestorage.app",
+      messagingSenderId: "799183347116",
+      appId: "1:799183347116:web:d38db118ed60ca66dfae09",
+      measurementId: "G-MFG1876FT8"
+    };
+    firebase.initializeApp(firebaseConfig);
+  </script>
+</head>
+
+<body class="light-theme">
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <h1>Engineering Online C Compiler</h1>
+    <div>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Theme</button>
+      <button class="login-btn" onclick="loginWithGoogle()">🔐 Login with Google</button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container">
+    
+    <!-- Code Editor Panel -->
+    <div class="editor">
+      <div class="editor-controls">
+        <button class="run-btn" onclick="runCode()">▶ Run Code</button>
+        <select id="fontSizeSelector" onchange="changeFontSize()">
+          <option value="10pt">10pt</option>
+          <option value="12pt" selected>12pt</option>
+          <option value="14pt">14pt</option>
+          <option value="16pt">16pt</option>
+          <option value="18pt">18pt</option>
+          <option value="20pt">20pt</option>
+          <option value="24pt">24pt</option>
+        </select>
+      </div>
+
+      <textarea id="codeInput">
+// Simple C Program - Hello World
+
+#include <stdio.h>
+int main() 
+{
+    printf("Hello, Engineer!");
+    return 0;
+}
+      </textarea>
+
+      <!-- New: Stdin Input -->
+      <label for="stdinInput"><b>Input (for scanf etc.):</b></label>
+      <textarea id="stdinInput" placeholder="Enter input for your C program (example: 10 4)"> </textarea>
+    </div>
+
+    <!-- Output Panel -->
+    <div class="output">
+      <h3>Output:</h3>
+      <pre id="output">Waiting for code...</pre>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
